@@ -1,0 +1,48 @@
+name: Сообщить об ошибке
+description: Ошибка в Guard или GeoEmu
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Не публикуйте личные данные
+
+        Уберите IP-адреса, имена пользователей и пути к профилям. Не прикладывайте конфигурационные файлы целиком. Для имени VPN-адаптера достаточно обезличенного примера, если оно содержит личные данные.
+  - type: input
+    id: program-version
+    attributes:
+      label: Программа и версия
+      placeholder: Guard 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: windows-version
+    attributes:
+      label: Версия Windows
+      description: Укажите выпуск и номер сборки, если он известен.
+    validations:
+      required: true
+  - type: input
+    id: vpn-adapter
+    attributes:
+      label: VPN-клиент и имя адаптера
+      description: Укажите «не используется», если VPN-клиент к ошибке не относится.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Что вы делали
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Какого результата вы ожидали
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Что произошло
+    validations:
+      required: true
