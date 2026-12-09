@@ -32,7 +32,7 @@ If a protected app loses internet access, start by checking the VPN. [What to do
 
 ## Install
 
-1. Open the public Guard and GeoEmu repository on GitHub. In **Releases**, select version 0.1.0 and download `Guard-0.1.0-win-x64.zip` from the assets list. [Verify its SHA-256 checksum](#verify-hashes).
+1. Open the public Guard and GeoEmu repository on GitHub. In **Releases**, select version 0.1.1 and download `Guard-0.1.1-win-x64.zip` from the assets list. [Verify its SHA-256 checksum](#verify-hashes).
 2. Choose Extract All in File Explorer. Connect using your VPN client. If you still need to set up a VPN, follow your provider's instructions.
 3. Run `Установить.cmd` from the extracted folder. The wizard lists adapter names and status. To check the names, run `Get-NetAdapter | Format-Table Name, Status, InterfaceDescription` in PowerShell with the VPN connected. Select the VPN adapter by name or number, then choose the apps to protect. The wizard offers Visual Studio Code and Telegram Desktop if it finds them in their usual locations. You can enter your own folder or an `.exe` path. Choose whether to install GeoEmu.
 
@@ -71,18 +71,17 @@ If Microsoft Defender detects a threat, stop setup. Open Windows Security → Vi
 GeoEmu loads its DLL into eligible apps and overrides the time zone, language, and region they receive from Windows. Malicious software can also use DLL injection, so security tools may warn, delay a launch, quarantine a file, or block the DLL from loading. Release files without a digital code signature can also trigger warnings.
 
 1. Compare the ZIP and file hashes with `SHA256SUMS.txt` and the release notes. Use `Get-FileHash <file> -Algorithm SHA256`. Run a file only if the hash matches.
-2. Look up the hash on VirusTotal or upload the file. The release notes provide report links when the owner has added them. Uploaded files become available to other users of the service.
-3. Read the [technical overview](HOW-IT-WORKS.en.md) for the list of intercepted functions, target apps, and ways to check with Process Monitor, Process Explorer, Autoruns, TCPView, and `netsh wfp`.
-4. If you have verified the files and trust them, the decision to configure a local antivirus exclusion is yours.
-5. If you prefer to avoid DLL loading in your apps, skip GeoEmu. Guard works on its own. `install.ps1` only installs GeoEmu if you choose it at the prompt or use `-WithGeoEmu`.
-6. If you suspect a false positive, use the antivirus vendor's sample submission form.
+2. Read the [technical overview](HOW-IT-WORKS.en.md) for the list of intercepted functions, target apps, and ways to check with Process Monitor, Process Explorer, Autoruns, TCPView, and `netsh wfp`.
+3. If you have verified the files and trust them, the decision to configure a local antivirus exclusion is yours.
+4. If you prefer to avoid DLL loading in your apps, skip GeoEmu. Guard works on its own. `install.ps1` only installs GeoEmu if you choose it at the prompt or use `-WithGeoEmu`.
+5. If you suspect a false positive, use the antivirus vendor's sample submission form.
 
 ## Verify hashes
 
 Open PowerShell in the folder containing the downloaded ZIP and run this command. SHA-256 is a checksum you can use to compare your download with the published file.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\Guard-0.1.0-win-x64.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Guard-0.1.1-win-x64.zip
 ```
 
 Compare `Hash` with the ZIP entry in `SHA256SUMS.txt` or in the release notes table on the Release page. If the hashes differ, download the ZIP again from this release and repeat the check.

@@ -216,8 +216,7 @@ GuardProxy accepts connections on `127.0.0.1` only (SOCKS `47916`, status `47917
 3. **Startup entries.** In Autoruns, find `GuardService` under Scheduled Tasks. Under Logon, look for `GuardPanel` and `GeoEmuAgent`. Compare the entries and paths with section 3.
 4. **Connections.** Open TCPView and press Check in the panel. Compare `GuardPanel.exe` and `GuardProbe.exe` connections (and `GuardProxy.exe`, if you started it) with section 6. For short DNS and UDP requests, use Process Monitor's network events.
 5. **Windows rules.** Run `netsh wfp show filters` in an elevated PowerShell window. Open `filters.xml` and look for `Guard application rules` or the sublayer key `5d0f1c5e-8a52-4c1b-9d7e-3f6a2b9c4e71`. Compare the outbound filters, loopback allowances, and VPN interface conditions with section 3.
-6. **Release integrity.** For the downloaded file, run `Get-FileHash -Algorithm SHA256 -LiteralPath .\Guard-0.1.0-win-x64.zip`. Compare `Hash` with the ZIP entry in `SHA256SUMS.txt` or in the release notes table on the Release page. Check individual extracted files against the copy of `SHA256SUMS.txt` inside the archive.
-7. **Antivirus reports.** In the release notes on the Release page, find the VirusTotal row for your filename and SHA-256. Open the report if the owner has added a link and compare the report's hash with your file.
+6. **Release integrity.** For the downloaded file, run `Get-FileHash -Algorithm SHA256 -LiteralPath .\Guard-0.1.1-win-x64.zip`. Compare `Hash` with the ZIP entry in `SHA256SUMS.txt` or in the release notes table on the Release page. Check individual extracted files against the copy of `SHA256SUMS.txt` inside the archive.
 
 ## 8. Complete removal
 
@@ -258,7 +257,6 @@ If the command fails, resolve the error before deleting Guard's files. After it 
 
 An antivirus may flag GeoEmu loading a DLL into another process. Unsigned files can also trigger antivirus or SmartScreen warnings.
 
-- Compare the SHA-256 of the file or ZIP against the release checksums. Then check the matching VirusTotal report. Search by hash to find an existing report. Uploaded files become available to other VirusTotal users.
 - You can skip GeoEmu when installing. Guard works on its own.
 - After checking the files, you decide whether to trust them and whether to configure any local antivirus exclusion.
 - To report a suspected false positive, use the antivirus vendor's sample submission form. [Microsoft](https://www.microsoft.com/en-us/wdsi/filesubmission). [Kaspersky OpenTip](https://opentip.kaspersky.com/).

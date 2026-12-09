@@ -4,7 +4,7 @@
 
 ## Where do I download the release and what does setup ask?
 
-Open **Releases** in the public Guard and GeoEmu repository on GitHub. Select 0.1.0, download `Guard-0.1.0-win-x64.zip`, and verify its hash using the [installation instructions](README.en.md#install).
+Open **Releases** in the public Guard and GeoEmu repository on GitHub. Select 0.1.1, download `Guard-0.1.1-win-x64.zip`, and verify its hash using the [installation instructions](README.en.md#install).
 
 Connect your VPN and look for its adapter name in the wizard's list. To check names, run `Get-NetAdapter | Format-Table Name, Status, InterfaceDescription` in PowerShell. The wizard asks for the adapter name or number and which apps to protect. It offers Visual Studio Code and Telegram Desktop if found. For other apps, enter a folder or an `.exe` path. Keep the extracted folder until you have uninstalled the release.
 
@@ -20,7 +20,7 @@ If you downloaded the archive from the right release, its SHA-256 matches, and y
 
 If Microsoft Defender detects a threat, stop setup. In Windows Security → Virus & threat protection → Protection history, record the detection name and time and contact the release owner. Leave protection and quarantine settings in place.
 
-Compare the SHA-256 checksum with `SHA256SUMS.txt`. If the release notes link to a VirusTotal report for the same hash, include the link in your report. You can skip GeoEmu in the setup wizard.
+Compare the SHA-256 checksum with `SHA256SUMS.txt`. You can skip GeoEmu in the setup wizard.
 
 ## What if I lose internet access after installation or a restart?
 
