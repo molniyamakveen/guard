@@ -1,0 +1,121 @@
+/* Оформление «Guard для браузера»: тот же язык, что у панели Guard
+   (guard/src/Guard.Panel/panel.html): графит, квадратные углы, цвет только для сигналов,
+   IBM Plex Sans и IBM Plex Mono (SIL Open Font License 1.1, © IBM Corp.), файлы в ../fonts/. */
+
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/ibmplexsans-400-0.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/ibmplexsans-400-1.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url(../fonts/ibmplexsans-600-2.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url(../fonts/ibmplexsans-600-3.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/ibmplexmono-400-4.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/ibmplexmono-400-5.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(../fonts/ibmplexmono-500-6.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(../fonts/ibmplexmono-500-7.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+
+:root {
+  --bg: #0e0f10; --bg-2: #121315; --panel: #151618; --panel-2: #1a1b1e; --panel-3: #212225;
+  --line: #25272a; --line-2: #34363a; --text: #e9e7e2; --muted: #9b9994; --faint: #8f8d87;
+  --accent: #e9e7e2; --accent-ink: #0e0f10;
+  --ok: #5fb57c; --warn: #d6a03c; --bad: #e2533f; --idle: #8a8984;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --mono: "IBM Plex Mono", Consolas, monospace;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #e9e7e2; --bg-2: #f1efea; --panel: #f6f5f1; --panel-2: #efede8; --panel-3: #e6e4de;
+    --line: #d9d6cf; --line-2: #c3c0b8; --text: #121314; --muted: #57554f; --faint: #6c6a64;
+    --accent: #121314; --accent-ink: #f6f5f1;
+    --ok: #2d7a49; --warn: #8f610c; --bad: #b5342a; --idle: #6c6a64;
+    color-scheme: light;
+  }
+}
+
+* { box-sizing: border-box; border-radius: 0; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 14px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--text); color: var(--bg); }
+h1, h2, h3, p { margin: 0; }
+.mono { font-family: var(--mono); }
+.muted { color: var(--muted); }
+.faint { color: var(--faint); }
+.error { color: var(--bad); min-height: 1.2em; font: 400 12px/1.4 var(--mono); margin-top: 6px; }
+.error:empty { display: none; }
+
+/* Верхняя полоса: как у панели */
+.top { position: sticky; top: 0; z-index: 5; height: 52px; display: flex; align-items: center; gap: 16px; padding: 0 24px;
+  background: var(--bg); border-bottom: 1px solid var(--line-2); }
+.brand { display: flex; align-items: center; gap: 12px; height: 100%; padding-right: 18px; border-right: 1px solid var(--line); }
+.brand b { font: 500 13px/1 var(--mono); letter-spacing: .28em; text-transform: uppercase; }
+.brand span { font: 400 12px/1 var(--mono); color: var(--faint); }
+.top .spacer { flex: 1; }
+#save-status { font: 500 12px/1 var(--mono); color: var(--ok); letter-spacing: .04em; min-height: 1em; }
+#save-status:empty { display: none; }
+#save-status.bad { color: var(--bad); }
+
+.wrap { max-width: 920px; margin: 0 auto; padding: 20px 24px 48px; display: grid; gap: 12px; counter-reset: sec; }
+
+/* Карточка-блок: тонкие линии, без теней */
+.card { background: var(--panel); border: 1px solid var(--line); padding: 0 20px 20px; min-width: 0; }
+.card > h2 { margin: 0 -20px 16px; padding: 0 20px; height: 40px; display: flex; align-items: center; gap: 12px; background: var(--bg-2);
+  border-bottom: 1px solid var(--line); font: 500 11.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; counter-increment: sec; }
+.card > h2::before { content: counter(sec, decimal-leading-zero); color: var(--faint); padding-right: 12px; border-right: 1px solid var(--line-2); line-height: 14px; }
+.card > h2 .hint { margin-left: auto; text-transform: none; letter-spacing: 0; font: 400 11.5px/1 var(--mono); color: var(--faint); }
+.sub { margin: 16px 0 8px; font: 500 11px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.card > p.muted { margin-top: 10px; font-size: 13px; }
+
+/* Строки: поле с подписью сверху, как «таблица параметров» */
+.row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 10px 0 0; }
+.field { display: grid; gap: 4px; font: 400 10.5px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.field input, .field select { text-transform: none; }
+
+/* Кнопки: как в панели, одна пара */
+button { font: 500 12px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--text); background: var(--panel);
+  border: 1px solid var(--line-2); height: 32px; padding: 0 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  transition: transform 120ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease); }
+button:hover { background: var(--panel-3); border-color: var(--muted); transform: translateY(-1px); }
+button:active { transform: translateY(1px) scale(.985); transition-duration: 90ms; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button.primary:hover { background: color-mix(in srgb, var(--accent) 86%, var(--bg)); border-color: transparent; }
+button.danger { color: var(--bad); }
+button.remove { height: 26px; padding: 0 10px; font-size: 11px; color: var(--muted); }
+button.remove:hover { color: var(--bad); border-color: var(--bad); }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 1px solid var(--text); outline-offset: 2px; }
+
+/* Поля */
+input[type="text"], select { height: 32px; font: 400 13px/1 var(--mono); color: var(--text); background: var(--bg); border: 1px solid var(--line-2);
+  padding: 0 10px; min-width: 0; transition: border-color 150ms var(--ease); }
+input[type="text"] { width: 220px; }
+input[type="text"]:hover, select:hover { border-color: var(--muted); }
+input[type="text"]::placeholder { color: var(--faint); }
+input[type="text"][size="9"], input[type="text"][size="7"], input[type="text"][size="6"] { width: 120px; }
+select { min-width: 150px; }
+input[aria-invalid="true"] { border-color: var(--bad); }
+
+/* Переключатели: квадрат-галочка и подпись */
+label.check { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; }
+input[type="checkbox"] { appearance: none; -webkit-appearance: none; margin: 0; width: 16px; height: 16px; flex: none;
+  border: 1px solid var(--line-2); background: var(--bg); display: inline-grid; place-content: center; cursor: pointer; }
+input[type="checkbox"]::after { content: ""; width: 8px; height: 8px; background: var(--text); transform: scale(0); transition: transform 120ms var(--ease); }
+input[type="checkbox"]:checked { border-color: var(--text); }
+input[type="checkbox"]:checked::after { transform: scale(1); }
+input[type="checkbox"]:focus-visible { outline: 1px solid var(--text); outline-offset: 2px; }
+label.check.block { margin-top: 10px; }
+
+/* Списки сайтов: строки с линиями */
+ul.list { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--line); }
+ul.list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font: 400 13px/1.3 var(--mono); }
+ul.list li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+ul.list li:empty { display: none; }
+ul.list li.empty { color: var(--faint); }
+
+/* Диалог */
+dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line-2); padding: 20px; max-width: 360px; }
+dialog::backdrop { background: rgba(0, 0, 0, .55); }
+dialog p { font-size: 14px; margin-bottom: 16px; }
+.buttons { display: flex; gap: 8px; justify-content: flex-end; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 640px) {
+  .top { padding: 0 16px; } .wrap { padding: 16px 16px 40px; }
+  input[type="text"] { width: 100%; }
+}

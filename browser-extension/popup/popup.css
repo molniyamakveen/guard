@@ -1,0 +1,29 @@
+/* Окно расширения: общее оформление в ../ui/guard.css. */
+body { width: 360px; margin: 0; }
+.popup { padding: 0 0 12px; }
+.popup .head { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border-bottom: 1px solid var(--line-2); background: var(--bg); }
+.popup .head b { font: 500 12px/1 var(--mono); letter-spacing: .26em; text-transform: uppercase; }
+.popup .head span { font: 400 11px/1 var(--mono); color: var(--faint); }
+.popup .head .spacer { flex: 1; }
+.popup .head a { font: 500 11px/1 var(--mono); color: var(--muted); text-decoration: none; text-transform: uppercase; letter-spacing: .06em; }
+.popup .head a:hover { color: var(--text); }
+.popup .body { padding: 4px 16px 0; }
+table { width: 100%; border-collapse: collapse; }
+td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; font: 400 12.5px/1.45 var(--sans); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { width: 96px; padding-right: 12px; font: 400 10.5px/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+td .muted { font: 400 11px/1.4 var(--mono); color: var(--faint); }
+td label.check { font-size: 13px; }
+#vpn-state, #proxy-state, #env-summary, #gps-text, #exit-ip { font-weight: 500; }
+#exit-ip { font-family: var(--mono); }
+#warnings { margin: 10px 0 0; padding: 8px 10px 8px 26px; background: var(--bg-2); border: 1px solid var(--line); border-left: 2px solid var(--warn); color: var(--warn); font: 400 12px/1.45 var(--sans); }
+#warnings:empty { display: none; }
+#geo-line { font: 400 11px/1.4 var(--mono); color: var(--faint); margin-top: 4px; }
+#geo-line:empty { display: none; }
+#popup-status { font: 400 11px/1.4 var(--mono); color: var(--faint); padding: 8px 0 0; }
+#popup-status:empty { display: none; }
+dialog { max-width: 300px; }
+.pause { margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); font: 400 12px/1.4 var(--sans); }
+.pause-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.pause-btns button { height: 28px; padding: 0 10px; font-size: 11px; }
+.pause-btns button[hidden] { display: none; }

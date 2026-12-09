@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Guard для браузера",
+  "version": "0.1.0",
+  "description": "Направляет выбранные сайты через GuardProxy (SOCKS5 Guard) и показывает состояние VPN.",
+  "minimum_chrome_version": "119",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw08gAzR/vuFE4qvYhSZ5Y+Ay4dK/lJ5xBKL9KF1PTJA8ZZzin0YJlK5R6YgTDVhYX8pqq4NW/03lvCsFrpiM8S+hWa44lbIpetEvOKBzEj49IL7TnkzYQFhFXWpaSq16oCX8hAVHKlWLEXbx0oZAwfJYTILGUxM3E41MFgXX6dGCd5yxEy+8I3j+SWbkVz4K+C5WgTpdPjXIc4ultjcgI4sRwrx9wri70u0hwODyL2h6Dv19nSQZ/+KKQ/vBwD9x64Dl5EolYzeKAZpmY1BkpQ39H0hIDAffrWsyOZw4QVoxY8G1TEykvBgpnckt5GNJ6oXkmYcr6uW05x20ypc+oQIDAQAB",
+  "permissions": [
+    "proxy",
+    "storage",
+    "alarms",
+    "scripting",
+    "declarativeNetRequest",
+    "privacy",
+    "browsingData",
+    "webNavigation",
+    "contentSettings"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": { "default_title": "Guard для браузера", "default_popup": "popup/popup.html" },
+  "options_ui": { "page": "options/options.html", "open_in_tab": true },
+  "background": {
+    "service_worker": "background/main.js",
+    "type": "module"
+  }
+}

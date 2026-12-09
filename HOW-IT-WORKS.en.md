@@ -8,6 +8,8 @@ Guard restricts outbound connections for protected apps using Windows Filtering 
 
 GeoEmu is optional. Apps launched under it can see the time zone, language, and region of a selected profile. The overrides apply within those apps. Your Windows settings stay in place.
 
+Optional GuardProxy and a browser extension send the sites you choose through a local SOCKS5 proxy that runs under Guard rules. The extension is published as open source files.
+
 The panel contacts public services to check the connection. Results stay on your computer. Guard sends no telemetry or reports to the author.
 
 ## 2. Release components
@@ -25,8 +27,12 @@ The panel contacts public services to check the connection. Results stay on your
 | `Установить.cmd`, `Удалить.cmd`, `install.ps1` | Entry points for setup and removal. Setup gathers settings, installs Guard, installs GeoEmu if requested, and starts the panel. | Signed-in user. Individual steps can ask for elevation. |
 | `setup-config.ps1`, `guard-config.example.json`, `install-guard.ps1` | Configuration wizard, sample configuration, and Guard service setup script. | The wizard runs as the user. Service setup asks for administrator rights. |
 | `install-geoemu.ps1`, `install-agent.ps1`, `set-profile.ps1` | GeoEmu setup, agent startup registration, and profile selection. | Setup requires administrator rights. Startup registration and profile selection use the user account. |
+| `GuardProxy.exe` | A local SOCKS5 proxy for the browser extension. It listens on `127.0.0.1` only: SOCKS on port `47916` and `GET /status` on port `47917`. It accepts only CONNECT without a password. It resolves names itself over DNS-over-HTTPS (`https://1.1.1.1/dns-query` and `https://9.9.9.9/dns-query`) and never uses the system DNS. It refuses local and private networks. It keeps no log of visited sites. The archive carries it in `guard\`. The service copies it to `C:\ProgramData\Guard\proxy\` and holds it under the same network rules as protected apps. | Signed-in user. You start it manually: it is a console program with no autostart. Neither the installer, the service, nor the panel launches it. |
+| `browser-extension\` | The "Guard для браузера" Chromium (MV3) extension. It sends selected sites through GuardProxy and shows the VPN state. The archive carries it as a folder of open source files (plain JS, HTML, and CSS, no build step). You install it by hand: turn on Developer mode in `chrome://extensions` and choose "Load unpacked". A key in `manifest.json` fixes the extension ID to `mdimjmknjgaedkalmllhpafkcppijpdn`. The installer does not touch this folder. | Inside the browser, with the extension's permissions (listed in `manifest.json`, including `proxy`, `privacy`, and access to all sites). |
 
-GuardProxy, the browser extension, and the test page are outside the release.
+The `probe` test page is still not part of the release.
+
+GuardProxy and extension status. Both components are new. GuardProxy stage 1 is accepted: on 25.11.2026 its automated tests passed with no failures (150 checks). Not yet verified are real DoH over TLS on a live network, behavior under Guard rules and antivirus, and traffic capture. The extension was loaded into Chrome by hand. Its automated tests run against a fake proxy. Routing through the real GuardProxy, and the environment and worker overrides on live sites, are not verified. By default the proxy's list of allowed extension IDs is empty, so any browser extension can read its `/status`; the `--allowed-extension` option restricts access. While GuardProxy is not running, the sites you selected in the extension do not open: they have no direct fallback.
 
 ## 3. What appears on the computer
 
@@ -37,6 +43,7 @@ GuardProxy, the browser extension, and the test page are outside the release.
 | `C:\ProgramData\Guard` | Permission inheritance is disabled. `SYSTEM` and Administrators have full access. The files and folders below have specific user access where stated. | Protects settings and executables that run with system privileges. |
 | `C:\ProgramData\Guard\Guard.exe` | Installed by the service. Local users can read and execute it. | The panel calls Guard commands. Windows asks for elevation to change protection. |
 | `C:\ProgramData\Guard\panel\GuardPanel.exe` and `C:\ProgramData\Guard\probe\GuardProbe.exe` | The service copies both files. Local users have read and execute access in both directories. Reinstalling while a copy is busy leaves the current copy in place until a later update. | Runs the panel and network probe as the user. |
+| `C:\ProgramData\Guard\proxy\GuardProxy.exe` | The service copies the file if `GuardProxy.exe` sits next to `Guard.exe` (the archive includes it). Local users have read and execute access to the folder. While the proxy runs, its copy stays in place until the next install. The proxy reads optional settings from `config.json` next to the exe; setup does not create that file. | You start the proxy yourself. The service includes the file in the network rules. |
 | `C:\ProgramData\Guard\public` | Local users have read and execute access. The service writes status, events, and command results. | Gives the panel and GeoEmu access to the data they need. |
 | `C:\ProgramData\Guard\public\status.json` | The service refreshes it every two seconds and on changes. Local users can read it. | Records service and VPN state, adapter name, pause and suspension settings, exceptions and their addresses, protected folders and processes, and rule counts and counters. |
 | `C:\ProgramData\Guard\guard.log`, `C:\ProgramData\Guard\guard.log.old`, and `C:\ProgramData\Guard\public\events.log` | The service writes the logs. Users can read the public copy. Over 1 MB, the main log is saved as `.old` and the public copy is deleted. | Event history for the panel and diagnostics. |
@@ -193,17 +200,21 @@ Checks run when opening the page, pressing Check, and once after a VPN state cha
 | `stun.cloudflare.com`, UDP port `3478` | UDP check. The host name is resolved over DNS first. | Public address of the UDP connection. |
 | `https://proxycheck.io/v2/<public IP>?vpn=1&asn=1&risk=1` | A full check, if the public IP is already known. The Check button and opening the panel both start full checks. | IP classification including VPN or proxy indicators. |
 | Names listed in `directHosts` over DNS | The service queries them once a minute while the VPN is running. The list starts empty. | IPv4 addresses for direct exceptions. |
+| `https://1.1.1.1/dns-query` and `https://9.9.9.9/dns-query` (DNS-over-HTTPS, POST, TCP port 443, contacted by server IP address) | `GuardProxy.exe`, only while it runs: when the browser asks the proxy to connect to a new name. Answers are cached by TTL. | The name of the site the browser opens through the proxy. Cloudflare (1.1.1.1) and Quad9 (9.9.9.9) see these requests. The proxy never uses the system DNS. |
+| The address of a selected site, TCP, any port | `GuardProxy.exe`, when the browser opens a site selected in the extension. | This is the browser's own traffic: the proxy only connects to the site on its behalf. |
 
 With Guard installed, `GuardProbe.exe` runs the external check under protected app rules. The panel runs a shorter IPv4 check for comparison. HTTP and HTTPS requests to IP and reputation services use the `User-Agent: curl/8.9.1` header. These public services see your connection's public IP, and `proxycheck.io` also receives it in the request.
 
 Results stay on the computer for the panel and local history. The Guard service only resolves DNS names for configured direct exceptions. GeoEmu, including the profile probe in the panel, and the setup scripts make no network requests.
+
+GuardProxy accepts connections on `127.0.0.1` only (SOCKS `47916`, status `47917`) and runs only while you have started it. The extension makes network requests itself in just two cases: it reads `http://127.0.0.1:47917/status`, and it requests `https://<site>/cdn-cgi/trace` through the proxy to show the exit address of a selected site. Neither the proxy nor the extension sends telemetry.
 
 ## 7. How to verify
 
 1. **Files and registry.** In Process Monitor, include `Guard.exe` and `GuardPanel.exe` using the Process Name filter. For GeoEmu, add `GeoEmuAgent.exe` and the target app. Look for `WriteFile` and `RegSetValue` events and compare paths with section 3.
 2. **Loaded DLLs.** Start an eligible app under GeoEmu. In Process Explorer, press `Ctrl+F` and find `GeoEmuHook.dll`. Compare the results with section 5 and the panel. A loaded DLL can remain present while the override is off.
 3. **Startup entries.** In Autoruns, find `GuardService` under Scheduled Tasks. Under Logon, look for `GuardPanel` and `GeoEmuAgent`. Compare the entries and paths with section 3.
-4. **Connections.** Open TCPView and press Check in the panel. Compare `GuardPanel.exe` and `GuardProbe.exe` connections with section 6. For short DNS and UDP requests, use Process Monitor's network events.
+4. **Connections.** Open TCPView and press Check in the panel. Compare `GuardPanel.exe` and `GuardProbe.exe` connections (and `GuardProxy.exe`, if you started it) with section 6. For short DNS and UDP requests, use Process Monitor's network events.
 5. **Windows rules.** Run `netsh wfp show filters` in an elevated PowerShell window. Open `filters.xml` and look for `Guard application rules` or the sublayer key `5d0f1c5e-8a52-4c1b-9d7e-3f6a2b9c4e71`. Compare the outbound filters, loopback allowances, and VPN interface conditions with section 3.
 6. **Release integrity.** For the downloaded file, run `Get-FileHash -Algorithm SHA256 -LiteralPath .\Guard-0.1.0-win-x64.zip`. Compare `Hash` with the ZIP entry in `SHA256SUMS.txt` or in the release notes table on the Release page. Check individual extracted files against the copy of `SHA256SUMS.txt` inside the archive.
 7. **Antivirus reports.** In the release notes on the Release page, find the VirusTotal row for your filename and SHA-256. Open the report if the owner has added a link and compare the report's hash with your file.

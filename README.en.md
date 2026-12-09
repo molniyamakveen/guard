@@ -44,6 +44,16 @@ Protected apps are the programs you select in the wizard or panel. Use the Guard
 
 The panel starts with Windows only if you enable that option. After a restart, protection starts at boot and the tray icon appears when the panel opens. To open it manually, run `C:\ProgramData\Guard\panel\GuardPanel.exe`. To start it at sign-in, choose «Запускать при входе в Windows» in the tray menu.
 
+## Browser extension and GuardProxy
+
+The archive includes an optional GuardProxy and an extension for Chromium browsers. Together they send the sites you choose through the VPN under Guard rules.
+
+- `guard\GuardProxy.exe` is a local SOCKS5 proxy. The Guard service copies it to `C:\ProgramData\Guard\proxy\` and holds it under the same network rules as protected apps. It listens on `127.0.0.1` only (SOCKS `47916`, status `47917`) and resolves names itself over DNS-over-HTTPS (`1.1.1.1` and `9.9.9.9`). It has no autostart: start it manually.
+- `browser-extension\` is the extension, with open source files. Install it by hand: `chrome://extensions`, Developer mode, "Load unpacked". The Guard installer does not install it. [Details](browser-extension/README.md).
+- Without a running GuardProxy, or without Guard and the VPN, the sites selected in the extension do not open: they have no direct fallback.
+- Both components are new. Automated tests pass on a test bench, but behavior on live sites under Guard rules is still being checked. [What is not verified](HOW-IT-WORKS.en.md#2-release-components).
+- The `probe` test page is still not part of the release.
+
 ## Uninstall
 
 Keep the extracted folder until you have uninstalled the apps. Run `Удалить.cmd` from that folder after closing the protected apps. Press Enter to make shortcuts open their apps directly again. Choose «Н» to keep the shortcuts and the file that launches their apps. To restore direct launching later, run `Удалить.cmd -RestoreShortcuts`. Read the removal report, then delete the extracted folder yourself.
@@ -84,6 +94,7 @@ Compare `Hash` with the ZIP entry in `SHA256SUMS.txt` or in the release notes ta
 - System DNS — a query for `whoami.akamai.net` plus a location lookup at `https://ipinfo.io/<resolver address>/json`.
 - UDP egress address — `stun.cloudflare.com` on port `3478`. The app resolves the host name over DNS first.
 - Public IP reputation on a full check — `https://proxycheck.io/v2/<public IP>?vpn=1&asn=1&risk=1`.
+- GuardProxy, if you started it: DNS-over-HTTPS to `https://1.1.1.1/dns-query` and `https://9.9.9.9/dns-query` for the names of sites the browser opens through the proxy, plus connections to those sites themselves.
 
 The panel checks on opening, when you press Check, and after a VPN state change. With Auto-check enabled, it repeats every 60 seconds while the page is open and visible. The tray icon sends no checks while the page is closed. The services see the connection's public IP. `proxycheck.io` also receives that IP as part of the request. Results stay on your computer.
 

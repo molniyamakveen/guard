@@ -12,3 +12,4 @@
 SHA256SUMS.txt text eol=lf
 .gitattributes text eol=lf
 .editorconfig text eol=lf
+*.woff2 binary

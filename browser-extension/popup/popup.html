@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guard для браузера</title>
+<link rel="stylesheet" href="../ui/guard.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="popup">
+  <header class="head">
+    <b>Guard</b><span>браузер</span>
+    <div class="spacer"></div>
+    <a href="#" id="open-options">Настройки</a>
+  </header>
+
+  <div class="body">
+    <table>
+      <tr><td>VPN</td><td id="vpn-state">…</td></tr>
+      <tr><td>Прокси</td><td id="proxy-state">…</td></tr>
+      <tr><td>Адрес выхода</td><td id="exit-ip">—</td></tr>
+      <tr><td>Окружение</td><td id="env-summary">…</td></tr>
+      <tr>
+        <td>Этот сайт</td>
+        <td>
+          <label class="check"><input type="checkbox" id="site-toggle"> через VPN</label>
+          <div class="muted"><span id="site-text"></span> <span id="site-rule"></span></div>
+        </td>
+      </tr>
+      <tr>
+        <td>Геолокация</td>
+        <td>
+          <label class="check"><input type="checkbox" id="gps-toggle"> <span id="gps-text">защита</span></label>
+          <div class="muted" id="geo-line"></div>
+        </td>
+      </tr>
+    </table>
+    <div class="pause">
+      <div id="pause-text" class="muted"></div>
+      <div class="pause-btns">
+        <button type="button" id="pause-15">Пауза 15 мин</button>
+        <button type="button" id="pause-60">Пауза 1 ч</button>
+        <button type="button" id="pause-off" class="danger">Выключить</button>
+        <button type="button" id="pause-on" class="primary" hidden>Включить</button>
+      </div>
+    </div>
+    <ul id="warnings"></ul>
+    <div id="popup-status" class="muted"></div>
+  </div>
+</div>
+
+<dialog id="confirm">
+  <p id="confirm-text"></p>
+  <div class="buttons">
+    <button type="button" id="confirm-ok" class="primary">OK</button>
+    <button type="button" id="confirm-cancel">Отмена</button>
+  </div>
+</dialog>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -40,6 +40,10 @@ Turn off GeoEmu for that app in the panel. The panel restores your original shor
 
 GeoEmu works with eligible native x64 apps launched through GeoEmu. The executable must be listed explicitly in Guard or be in a listed folder or its subfolders. Built-in exclusions cover browsers, game clients and launchers, some games, and apps with anti-cheat software. [Full list and rules for child apps](HOW-IT-WORKS.en.md#5-geoemu).
 
+## What are GuardProxy and the browser extension, and how do I turn them on?
+
+GuardProxy and the extension send the sites you choose through the VPN under Guard rules. `GuardProxy.exe` is in the archive, and the Guard service copies it to `C:\ProgramData\Guard\proxy\`. It has no autostart: start it yourself. It is a console program that listens on `127.0.0.1` only (ports `47916` and `47917`). The extension is in the archive's `browser-extension` folder. Install it in `chrome://extensions`: turn on Developer mode and choose "Load unpacked". Without a running GuardProxy the selected sites do not open. This is intentional: they have no direct fallback. Both components are new, and their behavior on live sites is still being checked. [Details](HOW-IT-WORKS.en.md#2-release-components).
+
 ## How do I report a problem?
 
 In the public repository, open Issues and choose the form labelled «Сообщить об ошибке» (Russian for “Report a bug”). Include the app version, Windows version, VPN client and adapter, what you did, and what you expected and observed. Remove IP addresses, user names, and profile paths. Share only relevant, redacted portions of configuration files.

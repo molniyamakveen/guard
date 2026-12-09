@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guard для браузера — настройки</title>
+<link rel="stylesheet" href="../ui/guard.css">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Guard</b><span>для браузера</span></div>
+  <div class="spacer"></div>
+  <div id="save-status" role="status"></div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>Сайты через VPN</h2>
+    <ul id="sites-list" class="list"></ul>
+    <div class="row">
+      <label class="field" for="site-add-input">Добавить сайт
+        <input id="site-add-input" type="text" placeholder="example.com" autocomplete="off">
+      </label>
+      <button type="button" id="site-add-btn" class="primary" title="Домен и все его поддомены">Весь домен</button>
+      <button type="button" id="site-add-host-btn" title="Только указанный хост, без остальных поддоменов">Только поддомен</button>
+    </div>
+    <p class="muted">«Весь домен» — example.com и все его поддомены. «Только поддомен» — один хост, например maps.example.com.</p>
+    <div id="site-error" class="error"></div>
+    <label class="check block"><input type="checkbox" id="route-all"> Все сайты через VPN (кроме локальных адресов)</label>
+  </section>
+
+  <section class="card">
+    <h2>WebRTC <span class="hint">утечка адреса</span></h2>
+    <label class="check"><input type="checkbox" id="webrtc"> Защищать WebRTC</label>
+    <p class="muted">Звонки и видеосвязь не будут раскрывать настоящий адрес, но могут работать хуже или не соединяться.</p>
+  </section>
+
+  <section class="card">
+    <h2>Профиль подмены <span class="hint">страна для выбранных сайтов</span></h2>
+    <div class="row">
+      <label class="field">Страна
+        <select id="profile-select"><option value="">Авто — по стране VPN</option></select>
+      </label>
+    </div>
+    <p class="muted">Выбранная страна задаёт часовой пояс, язык и формат для выбранных сайтов, даже если VPN выходит в другой стране. Если страна не совпадает с выходом VPN, сайт может заметить расхождение.</p>
+    <div id="profile-error" class="error"></div>
+  </section>
+
+  <section class="card">
+    <h2>Геолокация</h2>
+    <label class="check"><input type="checkbox" id="gps-enabled"> Защищать геолокацию на выбранных сайтах</label>
+    <div class="row">
+      <label class="field">Режим
+        <select id="gps-mode"><option value="spoof">подмена</option><option value="block">блокировка</option></select>
+      </label>
+      <label class="field">Место
+        <select id="gps-preset"></select>
+      </label>
+    </div>
+    <div class="row">
+      <label class="field">Широта <input id="gps-lat" type="text" size="9"></label>
+      <label class="field">Долгота <input id="gps-lon" type="text" size="9"></label>
+      <label class="field">Точность, м <input id="gps-acc" type="text" size="7"></label>
+    </div>
+    <div id="gps-error" class="error"></div>
+  </section>
+
+  <section class="card">
+    <h2>Воркеры и Service Worker</h2>
+    <label class="check"><input type="checkbox" id="strict-workers"> Строгий режим</label>
+    <p class="muted">Строгий режим блокирует воркеры, которые не удалось подменить. Без него сайт может увидеть настоящие значения в воркере.</p>
+
+    <p class="sub">Сайты, которым разрешён Service Worker</p>
+    <p class="muted">Воркер покажет настоящие значения.</p>
+    <ul id="sw-allowed-list" class="list"></ul>
+    <div class="row">
+      <input id="sw-allowed-input" type="text" placeholder="example.com" autocomplete="off" aria-label="Сайт для разрешения Service Worker">
+      <button type="button" id="sw-allowed-add">Разрешить</button>
+    </div>
+
+    <p class="sub">Снять Service Worker</p>
+    <div class="row">
+      <input id="sw-clear-domain" type="text" placeholder="example.com" autocomplete="off" aria-label="Сайт, у которого снять Service Worker">
+      <button type="button" id="sw-clear-btn">Снять</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Порты GuardProxy</h2>
+    <div class="row">
+      <label class="field">SOCKS <input id="proxy-port" type="text" size="6"></label>
+      <label class="field">/status <input id="status-port" type="text" size="6"></label>
+    </div>
+    <div id="port-error" class="error"></div>
+  </section>
+</main>
+
+<dialog id="sw-clear-dialog">
+  <p id="sw-clear-text"></p>
+  <div class="buttons">
+    <button type="button" id="sw-clear-ok" class="danger">Снять Service Worker</button>
+    <button type="button" id="sw-clear-cancel">Отмена</button>
+  </div>
+</dialog>
+<script type="module" src="options.js"></script>
+</body>
+</html>
